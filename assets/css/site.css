@@ -81,11 +81,14 @@ pre { overflow: auto; }
 .skip:focus { left: 12px; top: 12px; z-index: 50; background: var(--bg); padding: .4rem .7rem; }
 
 /* ---------- the sheet ---------- */
-.sheet { max-width: var(--sheet); margin: 40px auto 56px; background: var(--bg); box-shadow: var(--shadow); }
+/* Never shorter than the window: a page with little on it is still a whole sheet, down to the
+   desk's bottom margin (40px above + 56px below = 96px), with the footer at its foot. */
+.sheet { max-width: var(--sheet); margin: 40px auto 56px; background: var(--bg); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; min-height: calc(100vh - 96px); min-height: calc(100dvh - 96px); }
 .site-header .header,
 #content.container,
 .site-footer .footer { padding-left: var(--pad); padding-right: var(--pad); }
-#content.container { max-width: none; margin: 0; padding-top: 2.25rem; padding-bottom: 1rem; }
+#content.container { flex: 1 0 auto; max-width: none; margin: 0; padding-top: 2.25rem; padding-bottom: 1rem; }
 /* R lessons: a wider sheet with the table of contents in a right column. The two Python courses keep the
    880px paper of every other page and put that column on the desk (see "beside the paper" at the end). */
 body.section-r-course.kind-page { --sheet: 1140px; }
@@ -127,9 +130,13 @@ body:is(.section-python, .section-stat-ml, .section-yao) .card { --spot: rgba(10
 body.section-yao .card-title { text-wrap: balance; }
 
 @media (max-width: 900px) { :root { --pad: 40px; } }
+/* A window too narrow to show desk on both sides of the paper (under 24px a side): the sheet is
+   the screen, with no desk above or below it either. The R lessons' wider sheet (1140px, in
+   windows over 1000px) gets there sooner. */
+@media (max-width: 927px) { .sheet { max-width: none; margin: 0; box-shadow: none; min-height: 100vh; min-height: 100dvh; } }
+@media (min-width: 1001px) and (max-width: 1187px) { body.section-r-course.kind-page .sheet { max-width: none; margin: 0; box-shadow: none; min-height: 100vh; min-height: 100dvh; } }
 @media (max-width: 720px) {
   :root { --pad: 20px; }
-  .sheet { margin: 0; box-shadow: none; min-height: 100vh; }
   body { font-size: 1rem; }
 }
 
@@ -325,6 +332,7 @@ a.card, a.card:hover { color: var(--fg); text-decoration: none; }
 @media print {
   .js .fx, .js .reveal .card, .js .reveal .lesson-row, .js .section.reveal > *, .js .defn.reveal { opacity: 1 !important; filter: none !important; clip-path: none !important; }
   .reading-progress, #theme-toggle { display: none; }
+  .sheet { display: block; min-height: 0 !important; }   /* on paper: plain blocks, as tall as the text */
 }
 
 /* links in prose: the underline draws in on hover */
