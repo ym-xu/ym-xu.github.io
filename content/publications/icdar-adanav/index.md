@@ -1,14 +1,15 @@
 ---
 title: "AdaNav: Query-Adaptive Multi-granularity Navigation for Long Document Understanding"
 date: 2026-04-01
-lastmod: 2026-11-21
+lastmod: 2026-12-01
 authors: "Yiming Xu, Eric López, Artemis Llabrés, Maximiliano Hormazábal, Ernest Valveny, Dimosthenis Karatzas"
 venue: "ICDAR"
 year: 2026
 badge: "Oral"
 summary: "AdaNav builds a multimodal document tree once per document and navigates it at a depth chosen per question, with no embedding retriever. On MMLongBench-Doc it reaches 65.7% accuracy while reading about four pages per question, ahead of open-source agent systems that retrieve with embeddings."
 links:
-  pdf: ""
+  pdf: "https://arxiv.org/pdf/2611.41129"
+  arxiv: "https://arxiv.org/abs/2611.41129"
   code: "https://github.com/ym-xu/AdaNav"
   doi: "10.1007/978-3-032-36023-6_4"
   poster: "adanav-poster.pdf"
@@ -169,13 +170,14 @@ The router classifies the question as a content question. TreeNav reads the sect
 - **No memory.** Every question restarts from the root, and evidence spread over several documents cannot be linked.
 - **Offline cost and abstention.** Building the tree takes one VLM call per page and one LLM call per section, which adds up on large collections. The drop on unanswerable questions calls for an explicit check that the retrieved evidence supports an answer.
 
-## Poster and slides
+## Paper, poster and slides
 
 <figure>
   <a href="adanav-poster.pdf"><img src="poster.webp" width="420" height="594" loading="lazy" decoding="async" alt="The AdaNav poster: motivation, architecture, results, document tree construction, future work." /></a>
   <figcaption>The poster: the method and the main numbers on one sheet.</figcaption>
 </figure>
 
+- [Paper](https://arxiv.org/abs/2611.41129) on arXiv, with a 9-page appendix of prompt templates
 - [Poster](adanav-poster.pdf) (PDF, 1 MB)
 - [Slides](adanav-icdar2026-slides.pptx) of the oral talk at ICDAR 2026 in Vienna (PowerPoint, 18 slides, 4.5 MB)
 - [Code](https://github.com/ym-xu/AdaNav), with the prompts and the document trees for MMLongBench-Doc
